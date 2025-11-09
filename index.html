@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三角洲行动 - 游戏指南</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 统一的 Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1a365d',      // 深蓝色
+                        secondary: '#2d6a4f',    // 深绿色
+                        accent: '#e63946',       // 红色强调色
+                        neutral: '#f5f5f5',      // 浅灰色
+                        dark: '#0d1b2a',         // 深色背景
+                        'sand-color': '#d4a76a'  // 沙色
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'military-pattern': "url('https://www.transparenttextures.com/patterns/camouflage.png')",
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            }
+            .glass-effect {
+                background: rgba(255, 255, 255, 0.1);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+            }
+        }
+    </style>
+</head>
+<body class="bg-dark text-neutral min-h-screen flex flex-col">
+    <!-- 顶部导航栏 -->
+    <header class="bg-primary shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/5df841809a084f76b7a6fddb9c2f4614.png~tplv-a9rns2rl98-24:720:720.png?rcl=20251108223551F19B01439D0866297E3E&rk3s=8e244e95&rrcfp=8a172a1a&x-expires=1763217351&x-signature=WiZ2AVORUNDJ2mmyo0J%2FSvdCAw4%3D" alt="三角洲行动" class="h-10">
+                <h1 class="text-2xl font-bold text-white">三角洲行动</h1>
+            </div>
+            <nav class="hidden md:flex space-x-6">
+                <button class="nav-btn text-white hover:text-accent transition-colors duration-300 font-medium" data-target="home">首页</button>
+                <button class="nav-btn text-white hover:text-accent transition-colors duration-300 font-medium" data-target="materials">物资展示</button>
+                <button class="nav-btn text-white hover:text-accent transition-colors duration-300 font-medium" data-target="bosses">BOSS攻略</button>
+                <button class="nav-btn text-white hover:text-accent transition-colors duration-300 font-medium" data-target="maps">地图玩法</button>
+            </nav>
+            <button id="mobile-menu-btn" class="md:hidden text-white text-2xl">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="md:hidden hidden bg-primary border-t border-gray-700">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <button class="nav-btn text-white hover:text-accent transition-colors duration-300 font-medium py-2" data-target="home">首页</button>
+                <button class="nav-btn text-white hover:text-accent transition-colors duration-300 font-medium py-2" data-target="materials">物资展示</button>
+                <button class="nav-btn text-white hover:text-accent transition-colors duration-300 font-medium py-2" data-target="bosses">BOSS攻略</button>
+                <button class="nav-btn text-white hover:text-accent transition-colors duration-300 font-medium py-2" data-target="maps">地图玩法</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="flex-grow container mx-auto px-4 py-8">
+        <!-- 首页 -->
+        <section id="home" class="module active">
+            <div class="flex flex-col md:flex-row gap-8 items-center justify-center">
+                <div class="md:w-1/2 text-center md:text-left">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6 text-white text-shadow">
+                        欢迎来到<br><span class="text-accent">三角洲行动</span>游戏指南
+                    </h2>
+                    <p class="text-lg mb-8 text-gray-300">
+                        这里提供最全面的游戏攻略信息，包括物资展示、BOSS攻略和地图玩法三大模块，
+                        帮助你在游戏中取得优势，成为顶尖战士！
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                        <button class="nav-btn bg-accent hover:bg-red-700 text-white font-bold py-3 px-6 rounded-lg transition-colors duration-300" data-target="materials">
+                            <i class="fa fa-diamond mr-2"></i>查看物资
+                        </button>
+                        <button class="nav-btn bg-secondary hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg transition-colors duration-300" data-target="bosses">
+                            <i class="fa fa-user-secret mr-2"></i>BOSS攻略
+                        </button>
+                        <button class="nav-btn bg-primary hover:bg-blue-800 text-white font-bold py-3 px-6 rounded-lg transition-colors duration-300" data-target="maps">
+                            <i class="fa fa-map mr-2"></i>地图玩法
+                        </button>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/5df841809a084f76b7a6fddb9c2f4614.png~tplv-a9rns2rl98-24:720:720.png?rcl=20251108223551F19B01439D0866297E3E&rk3s=8e244e95&rrcfp=8a172a1a&x-expires=1763217351&x-signature=WiZ2AVORUNDJ2mmyo0J%2FSvdCAw4%3D" alt="三角洲行动" class="max-w-full h-auto max-h-80">
+                </div>
+            </div>
+            
+            <!-- 特色内容预览 -->
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 物资预览 -->
+                <div class="bg-gray-800 rounded-xl overflow-hidden shadow-lg card-hover">
+                    <div class="h-48 bg-primary flex items-center justify-center">
+                        <i class="fa fa-diamond text-6xl text-accent"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-white">物资展示</h3>
+                        <p class="text-gray-300 mb-4">
+                            了解游戏中各类红色物资的属性、用途和获取方式，助你在战斗中占据优势。
+                        </p>
+                        <button class="nav-btn text-accent hover:text-red-500 font-medium flex items-center" data-target="materials">
+                            查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- BOSS攻略预览 -->
+                <div class="bg-gray-800 rounded-xl overflow-hidden shadow-lg card-hover">
+                    <div class="h-48 bg-secondary flex items-center justify-center">
+                        <i class="fa fa-user-secret text-6xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-white">BOSS攻略</h3>
+                        <p class="text-gray-300 mb-4">
+                            深入分析赛伊德、雷斯和穆兰德三大BOSS的特点、技能和击败策略。
+                        </p>
+                        <button class="nav-btn text-accent hover:text-red-500 font-medium flex items-center" data-target="bosses">
+                            查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 地图玩法预览 -->
+                <div class="bg-gray-800 rounded-xl overflow-hidden shadow-lg card-hover">
+                    <div class="h-48 bg-sand-color flex items-center justify-center">
+                        <i class="fa fa-map text-6xl text-primary"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-white">地图玩法</h3>
+                        <p class="text-gray-300 mb-4">
+                            探索零号大坝、长弓溪谷和航天基地三大地图的布局、战术要点和资源分布。
+                        </p>
+                        <button class="nav-btn text-accent hover:text-red-500 font-medium flex items-center" data-target="maps">
+                            查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 物资展示模块 -->
+        <section id="materials" class="module hidden">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-white mb-3">红色物资展示</h2>
+                <p class="text-gray-300 max-w-2xl mx-auto">
+                    以下是三角洲行动中的红色物资，按等级从T0到T5分类展示。这些物资在游戏中具有重要作用，
+                    了解它们的属性和获取方式将帮助你在战斗中取得优势。
+                </p>
+            </div>
+            
+            <!-- 物资筛选和搜索 -->
+            <div class="flex flex-col md:flex-row gap-4 mb-8">
+                <div class="flex flex-wrap gap-2">
+                    <button class="filter-btn active bg-accent text-white px-4 py-2 rounded-full text-sm font-medium" data-filter="all">
+                        全部
+                    </button>
+                    <button class="filter-btn bg-gray-700 hover:bg-accent text-white px-4 py-2 rounded-full text-sm font-medium transition-colors duration-300" data-filter="t0">
+                        T0
+                    </button>
+                    <button class="filter-btn bg-gray-700 hover:bg-accent text-white px-4 py-2 rounded-full text-sm font-medium transition-colors duration-300" data-filter="t0-5">
+                        T0.5
+                    </button>
+                    <button class="filter-btn bg-gray-700 hover:bg-accent text-white px-4 py-2 rounded-full text-sm font-medium transition-colors duration-300" data-filter="t1">
+                        T1
+                    </button>
+                    <button class="filter-btn bg-gray-700 hover:bg-accent text-white px-4 py-2 rounded-full text-sm font-medium transition-colors duration-300" data-filter="t2">
+                        T2
+                    </button>
+                    <button class="filter-btn bg-gray-700 hover:bg-accent text-white px-4 py-2 rounded-full text-sm font-medium transition-colors duration-300" data-filter="t3">
+                        T3
+                    </button>
+                    <button class="filter-btn bg-gray-700 hover:bg-accent text-white px-4 py-2 rounded-full text-sm font-medium transition-colors duration-300" data-filter="t4">
+                        T4
+                    </button>
+                    <button class="filter-btn bg-gray-700 hover:bg-accent text-white px-4 py-2 rounded-full text-sm font-medium transition-colors duration-300" data-filter="t5">
+                        T5
+                    </button>
+                </div>
+                <div class="relative flex-grow">
+                    <input type="text" id="material-search" placeholder="搜索物资..." class="w-full bg-gray-800 text-white px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent">
+                    <i class="fa fa-search absolute right-3 top-3 text-gray-400"></i>
+                </div>
+            </div>
+            
+            <!-- 物资图片展示 -->
+            <div class="bg-gray-800 rounded-xl p-6 mb-8">
+                <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/5d9f9e6a4e4443218a7618cfdc155e1e.png~tplv-a9rns2rl98-24:720:720.png?rcl=20251108223551F19B01439D0866297E3E&rk3s=8e244e95&rrcfp=8a172a1a&x-expires=1763217351&x-signature=WlB6qomIvA215tPYtrOVlh8WbNM%3D" alt="红色物资展示" class="w-full h-auto rounded-lg">
+            </div>
+            
+            <!-- 物资详情卡片 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="materials-container">
+                <!-- T0 物资 -->
+                <div class="material-card bg-gray-800 rounded-xl overflow-hidden shadow-lg card-hover" data-tier="t0">
+                    <div class="h-3 bg-accent"></div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-white">非洲之心</h3>
+                            <span class="bg-accent text-white text-xs font-bold px-2 py-1 rounded">T0</span>
+                        </div>
+                        <p class="text-gray-300 mb-4">
+                            传说中的红色物资，具有神秘力量，能够大幅提升玩家的战斗能力和生存几率。
+                        </p>
+                        <div class="space-y-2">
+                            <div class="flex items-center">
+                                <i class="fa fa-info-circle text-accent mr-2"></i>
+                                <span class="text-gray-300">用途：全面提升角色属性</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fa fa-map-marker text-accent mr-2"></i>
+                                <span class="text-gray-300">获取方式：高级BOSS掉落、特殊任务奖励</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- T0.5 物资 -->
+                <div class="material-card bg-gray-800 rounded-xl overflow-hidden shadow-lg card-hover" data-tier="t0-5">
+                    <div class="h-3 bg-red-500"></div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-white">高级物资箱</h3>
+                            <span class="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">T0.5</span>
+                        </div>
+                        <p class="text-gray-300 mb-4">
+                            包含多种稀有道具的高级物资箱，开启后可获得随机高价值装备或消耗品。
+                        </p>
+                        <div class="space-y-2">
+                            <div class="flex items-center">
+                                <i class="fa fa-info-circle text-accent mr-2"></i>
+                                <span class="text-gray-300">用途：随机获得稀有装备或道具</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fa fa-map-marker text-accent mr-2"></i>
+                                <span class="text-gray-300">获取方式：精英BOSS掉落、活动奖励</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- T1 物资 -->
+                <div class="material-card bg-gray-800 rounded-xl overflow-hidden shadow-lg card-hover" data-tier="t1">
+                    <div class="h-3 bg-orange-500"></div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-white">高级医疗包</h3>
+                            <span class="bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded">T1</span>
+                        </div>
+                        <p class="text-gray-300 mb-4">
+                            能够快速恢复大量生命值的高级医疗装备，在关键时刻可以挽救生命。
+                        </p>
+                        <div class="space-y-2">
+                            <div class="flex items-center">
+                                <i class="fa fa-info-circle text-accent mr-2"></i>
+                                <span class="text-gray-300">用途：恢复80%最大生命值</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fa fa-map-marker text-accent mr-2"></i>
+                                <span class="text-gray-300">获取方式：医疗点搜索、BOSS掉落</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="material-card bg-gray-800 rounded-xl overflow-hidden shadow-lg card-hover" data-tier="t1">
+                    <div class="h-3 bg-orange-500"></div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-white">高级护甲</h3>
+                            <span class="bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded">T1</span>
+                        </div>
+                        <p class="text-gray-300 mb-4">
+                            提供出色防护能力的高级护甲，能够有效减少受到的伤害。
+                        </p>
+                        <div class="space-y-2">
+                            <div class="flex items-center">
+                                <i class="fa fa-info-circle text-accent mr-2"></i>
+                                <span class="text-gray-300">用途：增加100点护甲值，减少30%伤害</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fa fa-map-marker text-accent mr-2"></i>
+                                <span class="text-gray-300">获取方式：军火库搜索、精英敌人掉落</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="material-card bg-gray-800 rounded-xl overflow-hidden shadow-lg card-hover" data-tier="t1">
+                    <div class="h-3 bg-orange-500"></div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-white">高级弹药箱</h3>
+                            <span class="bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded">T1</span>
+                        </div>
+                        <p class="text-gray-300 mb-4">
+                            包含大量高级弹药的弹药箱，适用于各种武器类型。
+                        </p>
+                        <div class="space-y-2">
+                            <div class="flex items-center">
+                                <i class="fa fa-info-circle text-accent mr-2"></i>
+                                <span class="text-gray-300">用途：补充所有武器弹药至最大容量</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fa fa-map-marker text-accent mr-2"></i>
+                                <span class="text-gray-300">获取方式：军火库搜索、敌人掉落</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- T2 物资 -->
+                <div class="material-card bg-gray-800 rounded-xl overflow-hidden shadow-lg card-hover" data-tier="t2">
+                    <div class="h-3 bg-yellow-500"></div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-white">战术盾牌</h3>
+                            <span class="bg-yellow-500 text-white text-xs font-bold px-2 py-1 rounded">T2</span>
+                        </div>
+                        <p class="text-gray-300 mb-4">
+                            便携式战术盾牌，能够提供临时防护，适合冲锋或撤退时使用。
+                        </p>
+                        <div class="space-y-2">
+                            <div class="flex items-center">
+                                <i class="fa fa-info-circle text-accent mr-2"></i>
+                                <span class="text-gray-300">用途：提供50点临时护盾，持续10秒</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fa fa-map-marker text-accent mr-2"></i>
+                                <span class="text-gray-300">获取方式：战术装备箱、敌人掉落</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- T3 物资 -->
+                <div class="material-card bg-gray-800 rounded-xl overflow-hidden shadow-lg card-hover" data-tier="t3">
+                    <div class="h-3 bg-green-500"></div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-white">烟雾弹</h3>
+                            <span class="bg-green-500 text-white text-xs font-bold px-2 py-1 rounded">T3</span>
+                        </div>
+                        <p class="text-gray-300 mb-4">
+                            产生大量烟雾的战术装备，可用于掩护撤退或进攻。
+                        </p>
+                        <div class="space-y-2">
+                            <div class="flex items-center">
+                                <i class="fa fa-info-circle text-accent mr-2"></i>
+                                <span class="text-gray-300">用途：产生持续8秒的烟雾屏障</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fa fa-map-marker text-accent mr-2"></i>
+                                <span class="text-gray-300">获取方式：战术装备箱、敌人掉落</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- T4 物资 -->
+                <div class="material-card bg-gray-800 rounded-xl overflow-hidden shadow-lg card-hover" data-tier="t4">
+                    <div class="h-3 bg-blue-500"></div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-white">普通医疗包</h3>
+                            <span class="bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded">T4</span>
+                        </div>
+                        <p class="text-gray-300 mb-4">
+                            基础医疗用品，能够恢复一定量的生命值。
+                        </p>
+                        <div class="space-y-2">
+                            <div class="flex items-center">
+                                <i class="fa fa-info-circle text-accent mr-2"></i>
+                                <span class="text-gray-300">用途：恢复40%最大生命值</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fa fa-map-marker text-accent mr-2"></i>
+                                <span class="text-gray-300">获取方式：医疗点搜索、敌人掉落</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- T5 物资 -->
+                <div class="material-card bg-gray-800 rounded-xl overflow-hidden shadow-lg card-hover" data-tier="t5">
+                    <div class="h-3 bg-gray-500"></div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-white">普通弹药</h3>
+                            <span class="bg-gray-500 text-white text-xs font-bold px-2 py-1 rounded">T5</span>
+                        </div>
+                        <p class="text-gray-300 mb-4">
+                            基础弹药，适用于大多数常规武器。
+                        </p>
+                        <div class="space-y-2">
+                            <div class="flex items-center">
+                                <i class="fa fa-info-circle text-accent mr-2"></i>
+                                <span class="text-gray-300">用途：补充武器弹药</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fa fa-map-marker text-accent mr-2"></i>
+                                <span class="text-gray-300">获取方式：敌人掉落、弹药箱搜索</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOSS攻略模块 -->
+        <section id="bosses" class="module hidden">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-white mb-3">BOSS攻略</h2>
+                <p class="text-gray-300 max-w-2xl mx-auto">
+                    以下是三角洲行动中的主要BOSS攻略，包括赛伊德、雷斯和穆兰德三个强大的敌人。
+                    了解他们的特点、技能和弱点，将帮助你制定有效的击败策略。
+                </p>
+            </div>
+            
+            <!-- BOSS选择标签 -->
+            <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <button class="boss-tab active bg-primary hover:bg-blue-800 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-300" data-boss="said">
+                    赛伊德
+                </button>
+                <button class="boss-tab bg-gray-700 hover:bg-primary text-white px-6 py-3 rounded-lg font-medium transition-colors duration-300" data-boss="reis">
+                    雷斯
+                </button>
+                <button class="boss-tab bg-gray-700 hover:bg-primary text-white px-6 py-3 rounded-lg font-medium transition-colors duration-300" data-boss="mulland">
+                    穆兰德
+                </button>
+            </div>
+            
+            <!-- BOSS内容区域 -->
+            <div class="boss-content-container">
+                <!-- 赛伊德 -->
+                <div class="boss-content active" id="said-content">
+                    <div class="bg-gray-800 rounded-xl overflow-hidden shadow-lg">
+                        <div class="relative">
+                            <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/906673b79f0241c4845cf2ee556f626c.png~tplv-a9rns2rl98-24:720:720.png?rcl=20251108223551F19B01439D0866297E3E&rk3s=8e244e95&rrcfp=8a172a1a&x-expires=1763217351&x-signature=iKPj4xUiRccRaGcwlUK1VWI7kkw%3D" alt="赛伊德" class="w-full h-64 object-cover">
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6">
+                                <h3 class="text-2xl font-bold text-white">赛伊德</h3>
+                                <p class="text-gray-200">代号：红色面具</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                                <div class="bg-gray-700 rounded-lg p-4">
+                                    <h4 class="text-lg font-bold text-accent mb-2">难度</h4>
+                                    <div class="flex">
+                                        <i class="fa fa-star text-yellow-500"></i>
+                                        <i class="fa fa-star text-yellow-500"></i>
+                                        <i class="fa fa-star text-yellow-500"></i>
+                                        <i class="fa fa-star text-yellow-500"></i>
+                                        <i class="fa fa-star text-gray-500"></i>
+                                    </div>
+                                </div>
+                                <div class="bg-gray-700 rounded-lg p-4">
+                                    <h4 class="text-lg font-bold text-accent mb-2">生命值</h4>
+                                    <p class="text-white">8000 HP</p>
+                                </div>
+                                <div class="bg-gray-700 rounded-lg p-4">
+                                    <h4 class="text-lg font-bold text-accent mb-2">推荐等级</h4>
+                                    <p class="text-white">30级以上</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <h4 class="text-lg font-bold text-white mb-3">BOSS特点</h4>
+                                <p class="text-gray-300">
+                                    赛伊德是一位神秘的高机动性BOSS，擅长使用快速近战攻击和远程技能。他戴着红色面具，
+                                    行动敏捷，能够快速接近玩家并造成大量伤害。他的攻击模式多样，需要玩家保持警惕并
+                                    灵活躲避。
+                                </p>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <h4 class="text-lg font-bold text-white mb-3">主要技能</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex">
+                                        <i class="fa fa-exclamation-circle text-accent mt-1 mr-3"></i>
+                                        <div>
+                                            <h5 class="font-bold text-white">幻影突袭</h5>
+                                            <p class="text-gray-300">赛伊德快速冲向目标，造成大量伤害并击退敌人。</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex">
+                                        <i class="fa fa-exclamation-circle text-accent mt-1 mr-3"></i>
+                                        <div>
+                                            <h5 class="font-bold text-white">能量波</h5>
+                                            <p class="text-gray-300">释放扇形能量波，对范围内的敌人造成伤害并减速。</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex">
+                                        <i class="fa fa-exclamation-circle text-accent mt-1 mr-3"></i>
+                                        <div>
+                                            <h5 class="font-bold text-white">暗影分身</h5>
+                                            <p class="text-gray-300">创建多个分身迷惑敌人，真身会在一段时间后显露。</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold text-white mb-3">击败策略</h4>
+                                <ol class="space-y-3 text-gray-300">
+                                    <li class="flex">
+                                        <span class="bg-accent text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">1</span>
+                                        <p>保持距离，利用远程武器攻击，避免被赛伊德的近战技能命中。</p>
+                                    </li>
+                                    <li class="flex">
+                                        <span class="bg-accent text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">2</span>
+                                        <p>当赛伊德使用幻影突袭时，及时闪避或使用障碍物阻挡。</p>
+                                    </li>
+                                    <li class="flex">
+                                        <span class="bg-accent text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">3</span>
+                                        <p>在暗影分身技能期间，观察分身的移动模式，找出真身进行攻击。</p>
+                                    </li>
+                                    <li class="flex">
+                                        <span class="bg-accent text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">4</span>
+                                        <p>推荐使用高伤害的狙击步枪或火箭筒，配合队友进行集火攻击。</p>
+                                    </li>
+                                    <li class="flex">
+                                        <span class="bg-accent text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">5</span>
+                                        <p>准备足够的医疗用品和护甲，以应对赛伊德的高伤害输出。</p>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 雷斯 -->
+                <div class="boss-content hidden" id="reis-content">
+                    <div class="bg-gray-800 rounded-xl overflow-hidden shadow-lg">
+                        <div class="relative">
+                            <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/1b5202b75ecc4adba124aec44b38188a.png~tplv-a9rns2rl98-24:720:720.png?rcl=20251108223551F19B01439D0866297E3E&rk3s=8e244e95&rrcfp=8a172a1a&x-expires=1763217351&x-signature=9%2BdcYFmgaZC2flZ51JiTislDA%2F0%3D" alt="雷斯" class="w-full h-64 object-cover">
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6">
+                                <h3 class="text-2xl font-bold text-white">雷斯</h3>
+                                <p class="text-gray-200">代号：红色贝雷帽</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                                <div class="bg-gray-700 rounded-lg p-4">
+                                    <h4 class="text-lg font-bold text-accent mb-2">难度</h4>
+                                    <div class="flex">
+                                        <i class="fa fa-star text-yellow-500"></i>
+                                        <i class="fa fa-star text-yellow-500"></i>
+                                        <i class="fa fa-star text-yellow-500"></i>
+                                        <i class="fa fa-star text-gray-500"></i>
+                                        <i class="fa fa-star text-gray-500"></i>
+                                    </div>
+                                </div>
+                                <div class="bg-gray-700 rounded-lg p-4">
+                                    <h4 class="text-lg font-bold text-accent mb-2">生命值</h4>
+                                    <p class="text-white">6500 HP</p>
+                                </div>
+                                <div class="bg-gray-700 rounded-lg p-4">
+                                    <h4 class="text-lg font-bold text-accent mb-2">推荐等级</h4>
+                                    <p class="text-white">25级以上</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <h4 class="text-lg font-bold text-white mb-3">BOSS特点</h4>
+                                <p class="text-gray-300">
+                                    雷斯是一位经验丰富的军事指挥官，擅长使用重型武器和战术装备。他戴着红色贝雷帽，
+                                    穿着战术背心，具有强大的防御能力和火力输出。他的战斗风格直接而猛烈，喜欢正面
+                                    压制敌人。
+                                </p>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <h4 class="text-lg font-bold text-white mb-3">主要技能</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex">
+                                        <i class="fa fa-exclamation-circle text-accent mt-1 mr-3"></i>
+                                        <div>
+                                            <h5 class="font-bold text-white">重型机枪扫射</h5>
+                                            <p class="text-gray-300">使用重型机枪进行持续扫射，对前方扇形区域造成大量伤害。</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex">
+                                        <i class="fa fa-exclamation-circle text-accent mt-1 mr-3"></i>
+                                        <div>
+                                            <h5 class="font-bold text-white"> grenade 轰炸</h5>
+                                            <p class="text-gray-300">投掷多枚 grenade，对指定区域造成范围伤害和击退效果。</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex">
+                                        <i class="fa fa-exclamation-circle text-accent mt-1 mr-3"></i>
+                                        <div>
+                                            <h5 class="font-bold text-white">战术护盾</h5>
+                                            <p class="text-gray-300">部署临时护盾，减少受到的伤害，同时继续攻击敌人。</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold text-white mb-3">击败策略</h4>
+                                <ol class="space-y-3 text-gray-300">
+                                    <li class="flex">
+                                        <span class="bg-accent text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">1</span>
+                                        <p>利用地形和障碍物躲避雷斯的机枪扫射，寻找掩护并等待攻击机会。</p>
+                                    </li>
+                                    <li class="flex">
+                                        <span class="bg-accent text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">2</span>
+                                        <p>当雷斯投掷 grenade 时，观察落点提示，及时撤离危险区域。</p>
+                                    </li>
+                                    <li class="flex">
+                                        <span class="bg-accent text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">3</span>
+                                        <p>在雷斯使用战术护盾期间，集中火力攻击护盾，或切换目标攻击其他敌人。</p>
+                                    </li>
+                                    <li class="flex">
+                                        <span class="bg-accent text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">4</span>
+                                        <p>推荐使用穿甲弹或高爆武器，以应对雷斯的厚重护甲。</p>
+                                    </li>
+                                    <li class="flex">
+                                        <span class="bg-accent text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">5</span>
+                                        <p>与队友配合，从不同方向攻击雷斯，分散他的注意力。</p>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 穆兰德 -->
+                <div class="boss-content hidden" id="mulland-content">
+                    <div class="bg-gray-800 rounded-xl overflow-hidden shadow-lg">
+                        <div class="relative">
+                            <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/f97e3f9505464d1b8de46bc480569423.png~tplv-a9rns2rl98-24:720:720.png?rcl=20251108223551F19B01439D0866297E3E&rk3s=8e244e95&rrcfp=8a172a1a&x-expires=1763217351&x-signature=d78SnoBNehRIuy1WTPYc0JzYMu8%3D" alt="穆兰德" class="w-full h-64 object-cover">
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6">
+                                <h3 class="text-2xl font-bold text-white">穆兰德</h3>
+                                <p class="text-gray-200">代号：科技狂人</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                                <div class="bg-gray-700 rounded-lg p-4">
+                                    <h4 class="text-lg font-bold text-accent mb-2">难度</h4>
+                                    <div class="flex">
+                                        <i class="fa fa-star text-yellow-500"></i>
+                                        <i class="fa fa-star text-yellow-500"></i>
+                                        <i class="fa fa-star text-yellow-500"></i>
+                                        <i class="fa fa-star text-yellow-500"></i>
+                                        <i class="fa fa-star text-yellow-500"></i>
+                                    </div>
+                                </div>
+                                <div class="bg-gray-700 rounded-lg p-4">
+                                    <h4 class="text-lg font-bold text-accent mb-2">生命值</h4>
+                                    <p class="text-white">9500 HP</p>
+                                </div>
+                                <div class="bg-gray-700 rounded-lg p-4">
+                                    <h4 class="text-lg font-bold text-accent mb-2">推荐等级</h4>
+                                    <p class="text-white">35级以上</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <h4 class="text-lg font-bold text-white mb-3">BOSS特点</h4>
+                                <p class="text-gray-300">
+                                    穆兰德是一位天才科学家，擅长使用高科技武器和装置。他的身体经过改造，
+                                    拥有超乎常人的能力。他的战斗风格注重策略和控制，喜欢使用各种高科技
+                                    手段来削弱和迷惑敌人。
+                                </p>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <h4 class="text-lg font-bold text-white mb-3">主要技能</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex">
+                                        <i class="fa fa-exclamation-circle text-accent mt-1 mr-3"></i>
+                                        <div>
+                                            <h5 class="font-bold text-white">能量射线</h5>
+                                            <p class="text-gray-300">发射持续的能量射线，对直线上的敌人造成大量伤害。</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex">
+                                        <i class="fa fa-exclamation-circle text-accent mt-1 mr-3"></i>
+                                        <div>
+                                            <h5 class="font-bold text-white">无人机群</h5>
+                                            <p class="text-gray-300">释放多架攻击无人机，自动追踪并攻击附近的敌人。</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex">
+                                        <i class="fa fa-exclamation-circle text-accent mt-1 mr-3"></i>
+                                        <div>
+                                            <h5 class="font-bold text-white">重力场</h5>
+                                            <p class="text-gray-300">创建重力场，将范围内的敌人拉向中心并造成持续伤害。</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex">
+                                        <i class="fa fa-exclamation-circle text-accent mt-1 mr-3"></i>
+                                        <div>
+                                            <h5 class="font-bold text-white">能量护盾</h5>
+                                            <p class="text-gray-300">激活能量护盾，免疫所有伤害一段时间。</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold text-white mb-3">击败策略</h4>
+                                <ol class="space-y-3 text-gray-300">
+                                    <li class="flex">
+                                        <span class="bg-accent text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">1</span>
+                                        <p>时刻注意穆兰德的能量射线，及时闪避以避免受到大量伤害。</p>
+                                    </li>
+                                    <li class="flex">
+                                        <span class="bg-accent text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">2</span>
+                                        <p>优先摧毁穆兰德释放的无人机群，减少受到的持续伤害。</p>
+                                    </li>
+                                    <li class="flex">
+                                        <span class="bg-accent text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">3</span>
+                                        <p>当穆兰德使用重力场时，迅速逃离影响范围，避免被控制。</p>
+                                    </li>
+                                    <li class="flex">
+                                        <span class="bg-accent text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">4</span>
+                                        <p>在穆兰德激活能量护盾期间，保存火力，专注于清理其他敌人或恢复状态。</p>
+                                    </li>
+                                    <li class="flex">
+                                        <span class="bg-accent text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">5</span>
+                                        <p>推荐使用电磁脉冲武器或高科技装备，以对抗穆兰德的科技优势。</p>
+                                    </li>
+                                    <li class="flex">
+                                        <span class="bg-accent text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">6</span>
+                                        <p>与队友密切配合，在穆兰德的技能间隙进行集火攻击，快速消耗他的生命值。</p>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 地图玩法模块 -->
+        <section id="maps" class="module hidden">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-white mb-3">地图玩法</h2>
+                <p class="text-gray-300 max-w-2xl mx-auto">
+                    以下是三角洲行动中的主要地图，包括零号大坝、长弓溪谷和航天基地三个独特的战场。
+                    了解每个地图的布局、战术要点和资源分布，将帮助你制定有效的战斗策略。
+                </p>
+            </div>
+            
+            <!-- 地图选择标签 -->
+            <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <button class="map-tab active bg-primary hover:bg-blue-800 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-300" data-map="dam">
+                    零号大坝
+                </button>
+                <button class="map-tab bg-gray-700 hover:bg-primary text-white px-6 py-3 rounded-lg font-medium transition-colors duration-300" data-map="valley">
+                    长弓溪谷
+                </button>
+                <button class="map-tab bg-gray-700 hover:bg-primary text-white px-6 py-3 rounded-lg font-medium transition-colors duration-300" data-map="base">
+                    航天基地
+                </button>
+            </div>
+            
+            <!-- 地图内容区域 -->
+            <div class="map-content-container">
+                <!-- 零号大坝 -->
+                <div class="map-content active" id="dam-content">
+                    <div class="bg-gray-800 rounded-xl overflow-hidden shadow-lg">
+                        <div class="relative">
+                            <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/f953bf999f5f480ebed3ffae96213e74.png~tplv-a9rns2rl98-24:720:720.png?rcl=20251108223551F19B01439D0866297E3E&rk3s=8e244e95&rrcfp=8a172a1a&x-expires=1763217351&x-signature=YndCgqVyzsau5fUS9ayZZVJzfrI%3D" alt="零号大坝" class="w-full h-64 object-cover">
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6">
+                                <h3 class="text-2xl font-bold text-white">零号大坝</h3>
+                                <p class="text-gray-200">战术要点：控制制高点，利用水域掩护</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                                <div class="bg-gray-700 rounded-lg p-4">
+                                    <h4 class="text-lg font-bold text-accent mb-2">地图类型</h4>
+                                    <p class="text-white">混合地形</p>
+                                </div>
+                                <div class="bg-gray-700 rounded-lg p-4">
+                                    <h4 class="text-lg font-bold text-accent mb-2">推荐战术</h4>
+                                    <p class="text-white">狙击与近战结合</p>
+                                </div>
+                                <div class="bg-gray-700 rounded-lg p-4">
+                                    <h4 class="text-lg font-bold text-accent mb-2">资源丰富度</h4>
+                                    <div class="flex">
+                                        <i class="fa fa-diamond text-yellow-500"></i>
+                                        <i class="fa fa-diamond text-yellow-500"></i>
+                                        <i class="fa fa-diamond text-yellow-500"></i>
+                                        <i class="fa fa-diamond text-yellow-500"></i>
+                                        <i class="fa fa-diamond text-gray-500"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <h4 class="text-lg font-bold text-white mb-3">地图描述</h4>
+                                <p class="text-gray-300">
+                                    零号大坝是一个大型水利工程设施，拥有广阔的水域和高耸的混凝土结构。地图中央是巨大的
+                                    大坝主体，周围环绕着控制室、发电站和辅助设施。水域区域提供了独特的战术选择，玩家
+                                    可以潜水移动或利用船只快速穿越。
+                                </p>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <h4 class="text-lg font-bold text-white mb-3">关键区域</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex">
+                                        <i class="fa fa-map-marker text-accent mt-1 mr-3"></i>
+                                        <div>
+                                            <h5 class="font-bold text-white">大坝顶部</h5>
+                                            <p class="text-gray-300">提供全图视野，适合狙击和观察敌人动向。</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex">
+                                        <i class="fa fa-map-marker text-accent mt-1 mr-3"></i>
+                                        <div>
+                                            <h5 class="font-bold text-white">控制室</h5>
+                                            <p class="text-gray-300">室内战斗区域，资源丰富但易守难攻。</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex">
+                                        <i class="fa fa-map-marker text-accent mt-1 mr-3"></i>
+                                        <div>
+                                            <h5 class="font-bold text-white">水下隧道</h5>
+                                            <p class="text-gray-300">隐蔽的移动通道，适合突袭和撤离。</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold text-white mb-3">战术建议</h4>
+                                <ol class="space-y-3 text-gray-300">
+                                    <li class="flex">
+                                        <span class="bg-accent text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">1</span>
+                                        <p>开局抢占大坝顶部，获取视野优势，标记敌人位置。</p>
+                                    </li>
+                                    <li class="flex">
+                                        <span class="bg-accent text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">2</span>
+                                        <p>利用水域进行隐蔽移动，从侧翼攻击敌人。</p>
+                                    </li>
+                                    <li class="flex">
+                                        <span class="bg-accent text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">3</span>
+                                        <p>在控制室等室内区域，使用霰弹枪或冲锋枪等近距离武器。</p>
+                                    </li>
+                                    <li class="flex">
+                                        <span class="bg-accent text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">4</span>
+                                        <p>注意水下隧道的入口，防止敌人从背后突袭。</p>
+                                    </li>
+                                    <li class="flex">
+                                        <span class="bg-accent text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">5</span>
+                                        <p>准备水上交通工具，以便快速转移和支援队友。</p>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 长弓溪谷 -->
+                <div class="map-content hidden" id="valley-content">
+                    <div class="bg-gray-800 rounded-xl overflow-hidden shadow-lg">
+                        <div class="relative">
+                            <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/2f3dd8c59ada4823b86647795b45e219.png~tplv-a9rns2rl98-24:720:720.png?rcl=20251108223551F19B01439D0866297E3E&rk3s=8e244e95&rrcfp=8a172a1a&x-expires=1763217351&x-signature=5IYWEAshNVvzNKWg99iGkfhyHu8%3D" alt="长弓溪谷" class="w-full h-64 object-cover">
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6">
+                                <h3 class="text-2xl font-bold text-white">长弓溪谷</h3>
+                                <p class="text-gray-200">战术要点：利用地形起伏，控制关键通道</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                                <div class="bg-gray-700 rounded-lg p-4">
+                                    <h4 class="text-lg font-bold text-accent mb-2">地图类型</h4>
+                                    <p class="text-white">山地地形</p>
+                                </div>
+                                <div class="bg-gray-700 rounded-lg p-4">
+                                    <h4 class="text-lg font-bold text-accent mb-2">推荐战术</h4>
+                                    <p class="text-white">伏击与狙击</p>
+                                </div>
+                                <div class="bg-gray-700 rounded-lg p-4">
+                                    <h4 class="text-lg font-bold text-accent mb-2">资源丰富度</h4>
+                                    <div class="flex">
+                                        <i class="fa fa-diamond text-yellow-500"></i>
+                                        <i class="fa fa-diamond text-yellow-500"></i>
+                                        <i class="fa fa-diamond text-yellow-500"></i>
+                                        <i class="fa fa-diamond text-gray-500"></i>
+                                        <i class="fa fa-diamond text-gray-500"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <h4 class="text-lg font-bold text-white mb-3">地图描述</h4>
+                                <p class="text-gray-300">
+                                    长弓溪谷是一个崎岖的山地区域，拥有陡峭的山坡、茂密的森林和狭窄的山谷。
+                                    地图中有多个高地和峡谷，提供了丰富的伏击点和狙击位置。溪谷中央有一条
+                                    河流穿过，是主要的交通路线之一。
+                                </p>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <h4 class="text-lg font-bold text-white mb-3">关键区域</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex">
+                                        <i class="fa fa-map-marker text-accent mt-1 mr-3"></i>
+                                        <div>
+                                            <h5 class="font-bold text-white">瞭望塔</h5>
+                                            <p class="text-gray-300">地图最高点，提供360度视野，适合狙击和观察。</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex">
+                                        <i class="fa fa-map-marker text-accent mt-1 mr-3"></i>
+                                        <div>
+                                            <h5 class="font-bold text-white">狭窄峡谷</h5>
+                                            <p class="text-gray-300">必经之路，适合设置陷阱和伏击。</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex">
+                                        <i class="fa fa-map-marker text-accent mt-1 mr-3"></i>
+                                        <div>
+                                            <h5 class="font-bold text-white">森林地带</h5>
+                                            <p class="text-gray-300">茂密的植被提供良好掩护，适合隐蔽移动。</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold text-white mb-3">战术建议</h4>
+                                <ol class="space-y-3 text-gray-300">
+                                    <li class="flex">
+                                        <span class="bg-accent text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">1</span>
+                                        <p>优先抢占瞭望塔，控制制高点，为队友提供视野支援。</p>
+                                    </li>
+                                    <li class="flex">
+                                        <span class="bg-accent text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">2</span>
+                                        <p>在狭窄峡谷设置地雷或其他陷阱，阻止敌人推进。</p>
+                                    </li>
+                                    <li class="flex">
+                                        <span class="bg-accent text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">3</span>
+                                        <p>利用森林地带进行隐蔽移动，绕到敌人侧翼或后方。</p>
+                                    </li>
+                                    <li class="flex">
+                                        <span class="bg-accent text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">4</span>
+                                        <p>使用狙击步枪在远距离消灭敌人，特别是在开阔区域。</p>
+                                    </li>
+                                    <li class="flex">
+                                        <span class="bg-accent text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">5</span>
+                                        <p>注意河流附近的动静，敌人可能会利用水路进行突袭。</p>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 航天基地 -->
+                <div class="map-content hidden" id="base-content">
+                    <div class="bg-gray-800 rounded-xl overflow-hidden shadow-lg">
+                        <div class="relative">
+                            <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/e333a85482014633a4715ace010fc9a4.png~tplv-a9rns2rl98-24:720:720.png?rcl=20251108223551F19B01439D0866297E3E&rk3s=8e244e95&rrcfp=8a172a1a&x-expires=1763217351&x-signature=uiK1gGTCtfvK0%2F9OFyeCx2S9dyY%3D" alt="航天基地" class="w-full h-64 object-cover">
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6">
+                                <h3 class="text-2xl font-bold text-white">航天基地</h3>
+                                <p class="text-gray-200">战术要点：控制关键建筑，利用垂直空间</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                                <div class="bg-gray-700 rounded-lg p-4">
+                                    <h4 class="text-lg font-bold text-accent mb-2">地图类型</h4>
+                                    <p class="text-white"> urban 工业区</p>
+                                </div>
+                                <div class="bg-gray-700 rounded-lg p-4">
+                                    <h4 class="text-lg font-bold text-accent mb-2">推荐战术</h4>
+                                    <p class="text-white">建筑攻防与垂直作战</p>
+                                </div>
+                                <div class="bg-gray-700 rounded-lg p-4">
+                                    <h4 class="text-lg font-bold text-accent mb-2">资源丰富度</h4>
+                                    <div class="flex">
+                                        <i class="fa fa-diamond text-yellow-500"></i>
+                                        <i class="fa fa-diamond text-yellow-500"></i>
+                                        <i class="fa fa-diamond text-yellow-500"></i>
+                                        <i class="fa fa-diamond text-yellow-500"></i>
+                                        <i class="fa fa-diamond text-yellow-500"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <h4 class="text-lg font-bold text-white mb-3">地图描述</h4>
+                                <p class="text-gray-300">
+                                    航天基地是一个大型高科技研究和发射设施，包含多个大型建筑、发射台和地下设施。
+                                    地图中有多种高度不同的建筑，提供了丰富的垂直作战机会。中央发射台是争夺的
+                                    焦点，周围环绕着控制中心、研发实验室和生活区。
+                                </p>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <h4 class="text-lg font-bold text-white mb-3">关键区域</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex">
+                                        <i class="fa fa-map-marker text-accent mt-1 mr-3"></i>
+                                        <div>
+                                            <h5 class="font-bold text-white">中央发射台</h5>
+                                            <p class="text-gray-300">地图中心，视野开阔，是主要的争夺点。</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex">
+                                        <i class="fa fa-map-marker text-accent mt-1 mr-3"></i>
+                                        <div>
+                                            <h5 class="font-bold text-white">控制中心</h5>
+                                            <p class="text-gray-300">多层建筑，提供良好的视野和防御位置。</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex">
+                                        <i class="fa fa-map-marker text-accent mt-1 mr-3"></i>
+                                        <div>
+                                            <h5 class="font-bold text-white">地下实验室</h5>
+                                            <p class="text-gray-300">复杂的地下通道网络，适合隐蔽移动和突袭。</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold text-white mb-3">战术建议</h4>
+                                <ol class="space-y-3 text-gray-300">
+                                    <li class="flex">
+                                        <span class="bg-accent text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">1</span>
+                                        <p>控制中央发射台，利用高度优势攻击周围的敌人。</p>
+                                    </li>
+                                    <li class="flex">
+                                        <span class="bg-accent text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">2</span>
+                                        <p>在控制中心等多层建筑中，注意楼梯和电梯等垂直通道的防守。</p>
+                                    </li>
+                                    <li class="flex">
+                                        <span class="bg-accent text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">3</span>
+                                        <p>使用地下实验室进行快速移动，绕到敌人后方进行突袭。</p>
+                                    </li>
+                                    <li class="flex">
+                                        <span class="bg-accent text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">4</span>
+                                        <p>在开阔区域，使用突击步枪或轻机枪等中距离武器。</p>
+                                    </li>
+                                    <li class="flex">
+                                        <span class="bg-accent text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">5</span>
+                                        <p>注意屋顶和高处的敌人，他们可能会使用狙击步枪进行远程攻击。</p>
+                                    </li>
+                                    <li class="flex">
+                                        <span class="bg-accent text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">6</span>
+                                        <p>利用地图中的高科技装备和武器，提升战斗效率。</p>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-primary text-white py-6">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="flex items-center space-x-3">
+                        <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/5df841809a084f76b7a6fddb9c2f4614.png~tplv-a9rns2rl98-24:720:720.png?rcl=20251108223551F19B01439D0866297E3E&rk3s=8e244e95&rrcfp=8a172a1a&x-expires=1763217351&x-signature=WiZ2AVORUNDJ2mmyo0J%2FSvdCAw4%3D" alt="三角洲行动" class="h-8">
+                        <h2 class="text-xl font-bold">三角洲行动</h2>
+                    </div>
+                    <p class="text-gray-300 mt-2">游戏指南 | 物资展示 | BOSS攻略 | 地图玩法</p>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-white hover:text-accent transition-colors duration-300">
+                        <i class="fa fa-facebook-square text-2xl"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-accent transition-colors duration-300">
+                        <i class="fa fa-twitter-square text-2xl"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-accent transition-colors duration-300">
+                        <i class="fa fa-instagram text-2xl"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-accent transition-colors duration-300">
+                        <i class="fa fa-youtube-play text-2xl"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-6 pt-6 text-center text-gray-400">
+                <p>&copy; 2025 三角洲行动游戏指南. 版权所有.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 导航菜单切换
+            const navBtns = document.querySelectorAll('.nav-btn');
+            const modules = document.querySelectorAll('.module');
+            
+            navBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const target = this.getAttribute('data-target');
+                    
+                    // 隐藏所有模块
+                    modules.forEach(module => {
+                        module.classList.add('hidden');
+                        module.classList.remove('active');
+                    });
+                    
+                    // 显示目标模块
+                    document.getElementById(target).classList.remove('hidden');
+                    document.getElementById(target).classList.add('active');
+                    
+                    // 关闭移动端菜单
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                    
+                    // 滚动到顶部
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // 移动端菜单切换
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // 物资筛选功能
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const materialCards = document.querySelectorAll('.material-card');
+            
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // 更新按钮状态
+                    filterBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-accent');
+                        b.classList.add('bg-gray-700');
+                    });
+                    this.classList.add('active', 'bg-accent');
+                    this.classList.remove('bg-gray-700');
+                    
+                    const filter = this.getAttribute('data-filter');
+                    
+                    // 筛选物资卡片
+                    materialCards.forEach(card => {
+                        if (filter === 'all' || card.getAttribute('data-tier') === filter) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // 物资搜索功能
+            const searchInput = document.getElementById('material-search');
+            
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                
+                materialCards.forEach(card => {
+                    const title = card.querySelector('h3').textContent.toLowerCase();
+                    const description = card.querySelector('p').textContent.toLowerCase();
+                    
+                    if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+            
+            // BOSS标签切换
+            const bossTabs = document.querySelectorAll('.boss-tab');
+            const bossContents = document.querySelectorAll('.boss-content');
+            
+            bossTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // 更新标签状态
+                    bossTabs.forEach(t => {
+                        t.classList.remove('active', 'bg-primary');
+                        t.classList.add('bg-gray-700');
+                    });
+                    this.classList.add('active', 'bg-primary');
+                    this.classList.remove('bg-gray-700');
+                    
+                    const boss = this.getAttribute('data-boss');
+                    
+                    // 显示对应内容
+                    bossContents.forEach(content => {
+                        content.classList.add('hidden');
+                        content.classList.remove('active');
+                    });
+                    document.getElementById(`${boss}-content`).classList.remove('hidden');
+                    document.getElementById(`${boss}-content`).classList.add('active');
+                });
+            });
+            
+            // 地图标签切换
+            const mapTabs = document.querySelectorAll('.map-tab');
+            const mapContents = document.querySelectorAll('.map-content');
+            
+            mapTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // 更新标签状态
+                    mapTabs.forEach(t => {
+                        t.classList.remove('active', 'bg-primary');
+                        t.classList.add('bg-gray-700');
+                    });
+                    this.classList.add('active', 'bg-primary');
+                    this.classList.remove('bg-gray-700');
+                    
+                    const map = this.getAttribute('data-map');
+                    
+                    // 显示对应内容
+                    mapContents.forEach(content => {
+                        content.classList.add('hidden');
+                        content.classList.remove('active');
+                    });
+                    document.getElementById(`${map}-content`).classList.remove('hidden');
+                    document.getElementById(`${map}-content`).classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
